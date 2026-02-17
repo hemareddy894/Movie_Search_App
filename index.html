@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Explorer - Professional Search App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <span class="theme-icon">🌙</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🎬 Movie Explorer</h1>
+            <p class="tagline">Discover Movies from Around the World</p>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search for any movie in any language..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn">
+                    <span>Search</span>
+                </button>
+            </div>
+            <div id="searchSuggestions" class="suggestions"></div>
+        </div>
+    </section>
+
+    <!-- Movie Details Section -->
+    <section class="movie-details" id="movieDetails" style="display: none;">
+        <div class="container">
+            <!-- Main Movie Card -->
+            <div class="movie-card glass-card">
+                <div class="movie-backdrop">
+                    <img id="backdropImg" src="" alt="Movie Backdrop">
+                    <div class="backdrop-overlay"></div>
+                </div>
+                
+                <div class="movie-content">
+                    <div class="movie-poster">
+                        <img id="posterImg" src="" alt="Movie Poster">
+                    </div>
+                    
+                    <div class="movie-info">
+                        <h2 id="movieTitle" class="movie-title"></h2>
+                        <p id="movieTagline" class="movie-tagline"></p>
+                        
+                        <div class="movie-meta">
+                            <span class="meta-item" id="releaseDate"></span>
+                            <span class="meta-item" id="runtime"></span>
+                            <span class="meta-item" id="language"></span>
+                        </div>
+                        
+                        <div class="rating-box">
+                            <div class="rating-circle" id="ratingCircle">
+                                <span id="ratingValue"></span>
+                            </div>
+                            <span class="rating-label">User Score</span>
+                        </div>
+                        
+                        <div class="genres" id="genres"></div>
+                        
+                        <div class="overview">
+                            <h3>Overview</h3>
+                            <p id="movieOverview"></p>
+                        </div>
+                        
+                        <div class="movie-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Budget</span>
+                                <span class="stat-value" id="budget"></span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Revenue</span>
+                                <span class="stat-value" id="revenue"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trailer Section -->
+            <div class="section-container" id="trailerSection" style="display: none;">
+                <h2 class="section-title">Official Trailer</h2>
+                <div class="trailer-container glass-card">
+                    <div id="trailerPlayer"></div>
+                </div>
+                <button class="explore-btn" id="moreTrailersBtn">View All Trailers</button>
+            </div>
+
+            <!-- Cast Section -->
+            <div class="section-container" id="castSection" style="display: none;">
+                <h2 class="section-title">Cast</h2>
+                <div class="cast-grid" id="castGrid"></div>
+                <button class="explore-btn" id="moreCastBtn">View Full Cast</button>
+            </div>
+
+            <!-- Crew Section -->
+            <div class="section-container" id="crewSection" style="display: none;">
+                <h2 class="section-title">Crew</h2>
+                <div class="crew-grid" id="crewGrid"></div>
+            </div>
+
+            <!-- Images Gallery -->
+            <div class="section-container" id="imagesSection" style="display: none;">
+                <h2 class="section-title">Images Gallery</h2>
+                <div class="images-gallery" id="imagesGallery"></div>
+                <button class="explore-btn" id="moreImagesBtn">View All Images</button>
+            </div>
+
+            <!-- Similar Movies -->
+            <div class="section-container" id="similarSection" style="display: none;">
+                <h2 class="section-title">Similar Movies</h2>
+                <div class="similar-scroll" id="similarMovies"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Modal for Full Cast/Images -->
+    <div class="modal" id="modal">
+        <div class="modal-content glass-card">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
